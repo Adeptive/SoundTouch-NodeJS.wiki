@@ -5,7 +5,6 @@ Execute the following script to:
 * start the node server
 
 ```
-bash
 git clone https://github.com/CONNCTED/SoundTouch-NodeJS.git
 cd SoundTouch-NodeJS
 npm install
