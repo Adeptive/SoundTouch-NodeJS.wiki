@@ -11,8 +11,8 @@ The SoundTouch Server should run on the same network as all your SoundTouch devi
 * http://127.0.0.1:5006/device/list
 * ...
 
-# SoundTouch Discovery
-## /device/list
+## SoundTouch Discovery
+### /device/list
 This url will return a JSON object with the found soundtouch devices on your network. When unplugging one of your soundtouches, the device will not be in the list when making a new requests. Even the soundotouches that are powered off are returned.
 ```javascript
 {
