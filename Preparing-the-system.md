@@ -12,10 +12,12 @@ Install a few libraries to enable discovery and building:
 
 ```bash
 apt-get install git-core libnss-mdns libavahi-compat-libdnssd-dev
-apt-get install build-essential```
+apt-get install build-essential
+```
 
 Install Node JS 4:
 
 ```bash
 wget -qO- https://deb.nodesource.com/setup_4.x | bash -
-apt-get install nodejs```
+apt-get install nodejs
+```
