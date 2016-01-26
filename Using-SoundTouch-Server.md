@@ -1,4 +1,4 @@
-# Basics
+## Basics
 
 After running the set-up guide to start the soundtouch server, your server will expose a web address to read and give instructions.
 
@@ -7,7 +7,7 @@ E.g. http://127.0.0.1:5006/
 
 The SoundTouch Server should run on the same network as all your SoundTouch devices.
 
-# Overview
+## Overview
 * http://127.0.0.1:5006/device/list
 * ...
 
@@ -20,8 +20,8 @@ This url will return a JSON object with the found soundtouch devices on your net
 }
 ```
 
-# Getting information from your soundtouch
+## Getting information from your soundtouch
 
-# Setting information to your soundtouch
+## Setting information to your soundtouch
 
-# Specials
+## Specials
