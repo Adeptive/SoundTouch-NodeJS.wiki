@@ -1,1 +1,3 @@
-Welcome to the SoundTouch-NodeJS wiki!
+* Preparing the system
+* Set-up SoundTouch Server
+* Use soundtouch npm package
