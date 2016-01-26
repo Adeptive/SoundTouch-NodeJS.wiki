@@ -41,7 +41,7 @@ This url will return a JSON object with the volume of that soundtouch.
 }
 ```
 
-## Setting information to your soundtouch
+## Sending commands to your SoundTouch
 
 When :device is mentioned in a url, the name of the soundtouch should be used. This name can be retrieved by requesting '/device/list' and choose the soundtouch you want to control or approach.
 
