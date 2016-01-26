@@ -2,9 +2,9 @@ This can be installed on you mac, but this guide is written to use this project 
 
 Update and upgrade apt-get to get the latest versions:
 
-`sudo su`
-`apt-get update`
-`apt-get upgrade`
+```bashsudo su
+apt-get update
+apt-get upgrade```
 
 Install a few libraries to enable discovery and building:
 
