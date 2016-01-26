@@ -5,7 +5,8 @@ Update and upgrade apt-get to get the latest versions:
 ```bash
 sudo su
 apt-get update
-apt-get upgrade```
+apt-get upgrade
+```
 
 Install a few libraries to enable discovery and building:
 
