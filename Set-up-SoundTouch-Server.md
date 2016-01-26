@@ -10,3 +10,5 @@ cd SoundTouch-NodeJS
 npm install
 node server.js
 ```
+
+[Start using SoundTouch Server](https://github.com/CONNCTED/SoundTouch-NodeJS/wiki/Using-SoundTouch-Server)
