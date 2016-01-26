@@ -47,7 +47,7 @@ When :device is mentioned in a url, the name of the soundtouch should be used. T
 
 ### /:device/volume/:volume
 This url will set the volume for the selected SoundTouch.
-:volume should be replaced with the volume you want to set. A number between 0 and 100.
+> :volume should be replaced with the volume you want to set. A number between 0 and 100.
 ```javascript
 {
  TODO: 'TODO'
