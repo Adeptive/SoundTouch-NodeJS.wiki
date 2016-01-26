@@ -9,11 +9,20 @@ The SoundTouch Server should run on the same network as all your SoundTouch devi
 
 ## Overview
 * http://127.0.0.1:5006/device/list
+* http://127.0.0.1:5006/device/listAdvanced
 * ...
 
 ## SoundTouch Discovery
 ### /device/list
-This url will return a JSON object with the found soundtouch devices on your network. When unplugging one of your soundtouches, the device will not be in the list when making a new requests. Even the soundotouches that are powered off are returned.
+This url will return a JSON object with the found soundtouch devices on your network. When unplugging one of your soundtouches, the device will not be in the list when making a new requests. Even the soundotouches that are powered off are returned. Per soundtouch, only the basic information is displayed.
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
+### /device/listAdvanced
+This url will return a JSON object with the found soundtouch devices on your network. When unplugging one of your soundtouches, the device will not be in the list when making a new requests. Even the soundotouches that are powered off are returned. This advanced view will display all information known about the soundtouch.
 ```javascript
 {
  TODO: 'TODO'
@@ -22,6 +31,27 @@ This url will return a JSON object with the found soundtouch devices on your net
 
 ## Getting information from your soundtouch
 
+When :device is mentioned in a url, the name of the soundtouch should be used. This name can be retrieved by requesting '/device/list' and choose the soundtouch you want to control or approach.
+
+### /:device/volume
+This url will return a JSON object with the volume of that soundtouch.
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
 ## Setting information to your soundtouch
+
+When :device is mentioned in a url, the name of the soundtouch should be used. This name can be retrieved by requesting '/device/list' and choose the soundtouch you want to control or approach.
+
+### /:device/volume/:volume
+This url will set the volume for the selected SoundTouch.
+:volume should be replaced with the volume you want to set. A number between 0 and 100.
+```javascript
+{
+ TODO: 'TODO'
+}
+```
 
 ## Specials
