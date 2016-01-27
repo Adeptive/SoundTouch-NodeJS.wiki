@@ -110,7 +110,7 @@ This url will return a JSON object with the found soundtouch devices on your net
      "name":"Bathroom",
      "networkInterface":"ethic", 
      "fullname":"Bathroom._soundtouch._tcp.local.", 
-     "host":"68c90b2ac31f.local.",
+     "host":"001122334455.local.",
      "port":8090, 
      "rawTxtRecord":{
         "type":"Buffer", 
