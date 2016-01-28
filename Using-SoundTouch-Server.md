@@ -392,9 +392,46 @@ This will change the name of your SoundTouch. This means that for your next call
 
 ```javascript
 {
- TODO: 'TODO'
+  "info":{
+    "deviceID":"001122334455",
+    "name":"Bathroom",
+    "type":"SoundTouch 20",
+    "margeAccountUUID":"1234567",
+    "components":{
+      "component":[
+        {
+          "componentCategory":"SCM",
+          "softwareVersion":"10.0.11.24675.1494103 epdbuild.trunk.hepdswbld04.2015-11-04T13:43:25",
+          "serialNumber":"XXXXXXXXXXXXXXXXXXX1"
+        },
+        {
+          "componentCategory":"PackagedProduct",
+          "serialNumber":"YYYYYYYYYYYYYYYYYYY1"
+        }
+      ]
+    },
+    "margeURL":"https://streaming.bose.com",
+    "networkInfo":[
+      {
+        "type":"SCM",
+        "macAddress":"001122334455",
+        "ipAddress":"10.0.1.7"
+      }, 
+      {
+        "type":"SMSC",
+        "macAddress":"001122334455",
+        "ipAddress":"10.0.1.7"
+      }
+    ],
+    "moduleType":"sm2",
+    "variant":"spotty",
+    "variantMode":"normal",
+    "countryCode":"GB",
+    "regionCode":"GB"
+  }
 }
 ```
+> This JSON output of this call is the same as '/:deviceName/info'.
 
 ### /:device/volume/:volume
 This url will set the volume for the selected SoundTouch.
@@ -480,18 +517,79 @@ This method will press the provided key. Mention the key by replacing :key.
 * ADD_FAVORITE
 * REMOVE_FAVORITE
 
-### /:deviceName/select/:source/:sourceAccount/:location and /:deviceName/select/:source/:location
-TODO
+## Playing another music source
+
+The following methods can be used to control the SoundTouch:
+* /:deviceName/select/:source/:sourceAccount/:location
+* /:deviceName/select/:source/:location
+
+When the method is called, SoundTouch server will respond with:
 ```javascript
 {
- TODO: 'TODO'
+  "status":"/key"
 }
 ```
+But when invalid source data is passed, it can also be:
+```javascript
+{
+  "message":"Source \"INTERNET_RADIO_TEST\" is not supported"
+}
+```
+Or when another error occurs, it can also be:
+```javascript
+{
+  "errors":{
+    "deviceID":"001122334455",
+    "error":{
+      "value":"1005",
+      "name":"UNKNOWN_SOURCE_ERROR",
+      "severity":"Unknown",
+      "$t":"1005"
+    }
+  }
+}
+```
+
+> ':source' is one of the sources (use /api/sources-list to get a list of all possible sources, where /:deviceName/sources actually returns all available sources on your SoundTouch.)
+> :sourceAccount is needed for some sources (e.g. Deezer)
+> :location is the id of the playable content
+
+### How do I known what settings I need to pass?
+
+1. Set your SoundTouch to your desired music source with the SoundTouch app.
+2. Request the /:deviceName/nowPlaying method to get the details.
+3. Look for the ContentItem object in this response:
+```javascript
+...
+    "ContentItem":{
+      "source":"INTERNET_RADIO",
+      "location":"4712",
+      "sourceAccount":"",
+      "isPresetable":"true",
+      "itemName":"Studio Brussel"
+    }
+...
+```
+4. The source, location and sourceAccount in this output should be used to set the SoundTouch to that specific music source.
+
+### Radio station
+```javascript
+...
+    "ContentItem":{
+      "source":"INTERNET_RADIO",
+      "location":"4712",
+      "sourceAccount":"",
+      "isPresetable":"true",
+      "itemName":"Studio Brussel"
+    }
+...
+```
+> E.g. http://10.0.1.102:5006/Bathroom/select/INTERNET_RADIO/4712
+
+
+
+
 ## Zone handling
 TODO
 
 ## TODO
-
-
-
-{"nowPlaying":{"deviceID":"001122334455","source":"DEEZER","sourceAccount":"mail@mail.com","ContentItem":{"source":"DEEZER","type":"album","location":"10506072","sourceAccount":"mail@mail.com","isPresetable":"true","itemName":"Drones"},"track":"Dead Inside","artist":"Muse","album":"Drones","art":{"artImageStatus":"IMAGE_PRESENT","$t":"http://api.deezer.com/album/10506072/image?size=big"},"time":{"total":"262","$t":"13"},"rating":"NONE","skipEnabled":{},"playStatus":"PLAY_STATE","shuffleSetting":"SHUFFLE_OFF","repeatSetting":"REPEAT_OFF","skipPreviousEnabled":{},"streamType":"TRACK_ONDEMAND","artistID":"705","trackID":"101215842"}}
