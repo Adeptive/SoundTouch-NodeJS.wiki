@@ -7,7 +7,7 @@ E.g. http://127.0.0.1:5006/
 
 The SoundTouch Server should run on the same network as all your SoundTouch devices.
 
-When :deviceName is mentioned in a url, the name of the soundtouch should be used. This name can be retrieved by requesting '/device/list' and choose the soundtouch you want to control or approach.
+When :deviceName is mentioned in a url, the name of the soundtouch should be used. This name can be retrieved by requesting '/device/list' and choose the soundtouch you want to control or approach. If the used device name cannot be found, you will get an error: {"message":"No Device found with name Office"}
 
 ## Overview
 * http://127.0.0.1:5006/device/list
@@ -557,7 +557,7 @@ Or when another error occurs, it can also be:
 ### How do I known what settings I need to pass?
 
 1. Set your SoundTouch to your desired music source with the SoundTouch app.
-2. Request the /:deviceName/nowPlaying method to get the details.
+2. Request the /:deviceName/nowPlaying method to get the details. (you can also use the /:deviceName/presets methods if that music source was configured like a preset)
 3. Look for the ContentItem object in this response:
 ```javascript
 ...
@@ -570,9 +570,9 @@ Or when another error occurs, it can also be:
     }
 ...
 ```
-4. The source, location and sourceAccount in this output should be used to set the SoundTouch to that specific music source.
+> The source, location and sourceAccount in this output should be used to set the SoundTouch to that specific music source.
 
-### Radio station
+### Radio station (/:deviceName/select/:source/:location)
 ```javascript
 ...
     "ContentItem":{
@@ -586,8 +586,20 @@ Or when another error occurs, it can also be:
 ```
 > E.g. http://10.0.1.102:5006/Bathroom/select/INTERNET_RADIO/4712
 
-
-
+### Deezer (/:deviceName/select/:source/:sourceAccount/:location)
+```javascript
+...
+    "ContentItem":{
+      "source":"DEEZER",
+      "type":"album",
+      "location":"10506011",
+      "sourceAccount":"mail@mail.com",
+      "isPresetable":"true",
+      "itemName":"Drones"
+    }
+...
+```
+> E.g. http://10.0.1.102:5006/Bathroom/select/DEEZER/mail@mail.com/10506011
 
 ## Zone handling
 TODO
