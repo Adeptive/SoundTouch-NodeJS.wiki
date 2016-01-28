@@ -16,7 +16,6 @@ When :deviceName is mentioned in a url, the name of the soundtouch should be use
 * http://127.0.0.1:5006/:deviceName/trackInfo
 * http://127.0.0.1:5006/:deviceName/presets
 * http://127.0.0.1:5006/:deviceName/sources
-* http://127.0.0.1:5006/:deviceName
 * http://127.0.0.1:5006/:deviceName/info
 * http://127.0.0.1:5006/api/sources-list
 * http://127.0.0.1:5006/api/keys-list
@@ -87,7 +86,7 @@ This url will return a JSON object with the found soundtouch devices on your net
 
 ## Getting information from your SoundTouch
 
-### /:device/volume
+### /:deviceName/volume
 This url will return a JSON object with the volume of that soundtouch.
 ```javascript
 {
@@ -215,10 +214,13 @@ The next example is when the SoundTouch is playing an internet radio station.
 * IHEART
 
 ### /:deviceName/trackInfo
-TODO
+Get more information about the artist and track that is playing.
 ```javascript
 {
- TODO: 'TODO'
+  "trackInfo":{
+    "deviceID":"001122334455",
+    "$t":"MP3  128 kbps  Brussels Belgium,  ... Life is Music"
+  }
 }
 ```
 
@@ -400,49 +402,83 @@ This url will set the volume for the selected SoundTouch.
 
 ```javascript
 {
- TODO: 'TODO'
+  "status":"/volume"
 }
 ```
 
 ### /:deviceName/playPause
-TODO
+This method will play if the SoundTouch was paused or pause when it was playing.
 ```javascript
 {
- TODO: 'TODO'
+  "status":"/key"
 }
 ```
 
 ### /:deviceName/play
-TODO
+This method will start playing the SoundTouch, also when it was powered off.
 ```javascript
 {
- TODO: 'TODO'
+  "status":"/key"
 }
 ```
 
 ### /:deviceName/powerOn
-TODO
+This will power on the SoundTouch.
+> The returned status will be true if the SoundTouch is turned on.
+> The returned status will be false if the SoundTouch was already turned on.
+
 ```javascript
 {
- TODO: 'TODO'
+  "status":true
 }
 ```
 
 ### /:deviceName/powerOff
-TODO
+This will power off the SoundTouch.
+> The returned status will be true if the SoundTouch is turned off.
+> The returned status will be false if the SoundTouch was already turned off.
+
 ```javascript
 {
- TODO: 'TODO'
+  "status":true
 }
 ```
 
 ### /:deviceName/key/:key
-TODO
+This method will press the provided key. Mention the key by replacing :key.
 ```javascript
 {
- TODO: 'TODO'
+  "status":"/key"
 }
 ```
+> All possible keys are:
+* PLAY
+* PAUSE
+* PLAY_PAUSE
+* STOP
+* PREV_TRACK
+* NEXT_TRACK
+* THUMBS_UP
+* THUMBS_DOWN
+* BOOKMARK
+* POWER
+* MUTE
+* VOLUME_UP
+* VOLUME_DOWN
+* PRESET_1
+* PRESET_2
+* PRESET_3
+* PRESET_4
+* PRESET_5
+* PRESET_6
+* AUX_INPUT
+* SHUFFLE_OFF
+* SHUFFLE_ON
+* REPEAT_OFF
+* REPEAT_ONE
+* REPEAT_ALL
+* ADD_FAVORITE
+* REMOVE_FAVORITE
 
 ### /:deviceName/select/:source/:sourceAccount/:location and /:deviceName/select/:source/:location
 TODO
@@ -456,33 +492,6 @@ TODO
 
 ## TODO
 
-    Registered Key:  PLAY
-    Registered Key:  PAUSE
-    Registered Key:  PLAY_PAUSE
-    Registered Key:  STOP
-    Registered Key:  PREV_TRACK
-    Registered Key:  NEXT_TRACK
-    Registered Key:  THUMBS_UP
-    Registered Key:  THUMBS_DOWN
-    Registered Key:  BOOKMARK
-    Registered Key:  POWER
-    Registered Key:  MUTE
-    Registered Key:  VOLUME_UP
-    Registered Key:  VOLUME_DOWN
-    Registered Key:  PRESET_1
-    Registered Key:  PRESET_2
-    Registered Key:  PRESET_3
-    Registered Key:  PRESET_4
-    Registered Key:  PRESET_5
-    Registered Key:  PRESET_6
-    Registered Key:  AUX_INPUT
-    Registered Key:  SHUFFLE_OFF
-    Registered Key:  SHUFFLE_ON
-    Registered Key:  REPEAT_OFF
-    Registered Key:  REPEAT_ONE
-    Registered Key:  REPEAT_ALL
-    Registered Key:  ADD_FAVORITE
-    Registered Key:  REMOVE_FAVORITE
 
 
 {"nowPlaying":{"deviceID":"001122334455","source":"DEEZER","sourceAccount":"mail@mail.com","ContentItem":{"source":"DEEZER","type":"album","location":"10506072","sourceAccount":"mail@mail.com","isPresetable":"true","itemName":"Drones"},"track":"Dead Inside","artist":"Muse","album":"Drones","art":{"artImageStatus":"IMAGE_PRESENT","$t":"http://api.deezer.com/album/10506072/image?size=big"},"time":{"total":"262","$t":"13"},"rating":"NONE","skipEnabled":{},"playStatus":"PLAY_STATE","shuffleSetting":"SHUFFLE_OFF","repeatSetting":"REPEAT_OFF","skipPreviousEnabled":{},"streamType":"TRACK_ONDEMAND","artistID":"705","trackID":"101215842"}}
