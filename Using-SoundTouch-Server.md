@@ -572,7 +572,8 @@ Or when another error occurs, it can also be:
 ```
 > The source, location and sourceAccount in this output should be used to set the SoundTouch to that specific music source.
 
-### Radio station (/:deviceName/select/:source/:location)
+### Radio station
+/:deviceName/select/:source/:location
 ```javascript
 ...
     "ContentItem":{
@@ -586,7 +587,8 @@ Or when another error occurs, it can also be:
 ```
 > E.g. http://10.0.1.102:5006/Bathroom/select/INTERNET_RADIO/4712
 
-### Deezer (/:deviceName/select/:source/:sourceAccount/:location)
+### Deezer 
+/:deviceName/select/:source/:sourceAccount/:location
 ```javascript
 ...
     "ContentItem":{
