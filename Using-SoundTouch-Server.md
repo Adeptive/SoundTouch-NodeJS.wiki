@@ -218,6 +218,14 @@ TODO
 }
 ```
 
+### /:deviceName/key/:key
+TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
 ### /:deviceName/select/:source/:sourceAccount/:location and /:deviceName/select/:source/:location
 TODO
 ```javascript
