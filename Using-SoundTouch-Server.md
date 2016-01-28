@@ -103,25 +103,116 @@ This url will return a JSON object with the volume of that soundtouch.
 This method will get all possible keys. These keys can be used in the '/:deviceName/key/:key' to replace the :key placeholder.
 ```javascript
 {
- TODO: 'TODO'
+  "keys":{
+    "PLAY":"PLAY", 
+    "PAUSE":"PAUSE", 
+    "PLAY_PAUSE":"PLAY_PAUSE", 
+    "STOP":"STOP",
+    "PREV_TRACK":"PREV_TRACK",
+    "NEXT_TRACK":"NEXT_TRACK",
+    "THUMBS_UP":"THUMBS_UP", 
+    "THUMBS_DOWN":"THUMBS_DOWN",
+    "BOOKMARK":"BOOKMARK",
+    "POWER":"POWER",
+    "MUTE":"MUTE",
+    "VOLUME_UP":"VOLUME_UP",
+    "VOLUME_DOWN":"VOLUME_DOWN", 
+    "PRESET_1":"PRESET_1",
+    "PRESET_2":"PRESET_2",
+    "PRESET_3":"PRESET_3", 
+    "PRESET_4":"PRESET_4",
+    "PRESET_5":"PRESET_5",
+    "PRESET_6":"PRESET_6", 
+    "AUX_INPUT":"AUX_INPUT",
+    "SHUFFLE_OFF":"SHUFFLE_OFF",
+    "SHUFFLE_ON":"SHUFFLE_ON",
+    "REPEAT_OFF":"REPEAT_OFF",
+    "REPEAT_ONE":"REPEAT_ONE",
+    "REPEAT_ALL":"REPEAT_ALL",
+    "ADD_FAVORITE":"ADD_FAVORITE",
+    "REMOVE_FAVORITE":"REMOVE_FAVORITE"
+  }
 }
 ```
 
 ### /api/sources-list
-This method will get all possible sources. These sources can be used to control your SoundTouch or when getting what's playing now, the playing source will be mentioned.
+This method will get all possible sources and not only the sources your SoundTouch can handle. These sources can be used to control your SoundTouch or when getting what's playing now, the playing source will be mentioned.
 ```javascript
 {
- TODO: 'TODO'
+  "sources": {
+    "SLAVE_SOURCE":"SLAVE_SOURCE",
+    "INTERNET_RADIO":"INTERNET_RADIO",
+    "PANDORA":"PANDORA",
+    "AIRPLAY":"AIRPLAY",
+    "STORED_MUSIC":"STORED_MUSIC",
+    "AUX":"AUX",
+    "OFF_SOURCE":"OFF_SOURCE",
+    "CURRATED_RADIO":"CURRATED_RADIO",
+    "STANDBY":"STANDBY",
+    "UPDATE":"UPDATE",
+    "DEEZER":"DEEZER",
+    "SPOTIFY":"SPOTIFY",
+    "IHEART":"IHEART"
+  }
 }
 ```
 
 ### /:deviceName/nowPlaying
-TODO
+This method will indicate what's playing at this moment.
+The following example will be returned when the device is turned off.
 ```javascript
 {
- TODO: 'TODO'
+  "nowPlaying":{
+    "deviceID":"001122334455",
+    "source":"STANDBY",
+    "ContentItem":{
+      "source":"STANDBY",
+      "isPresetable":"true"
+    }
+  }
 }
 ```
+The next example is when the SoundTouch is playing an internet radio station.
+```javascript
+{
+  "nowPlaying":{
+    "deviceID":"001122334455",
+    "source":"INTERNET_RADIO",
+    "ContentItem":{
+      "source":"INTERNET_RADIO",
+      "location":"4712",
+      "sourceAccount":"",
+      "isPresetable":"true",
+      "itemName":"Studio Brussel"
+    },
+    "track":{},
+    "artist":{},
+    "album":{},
+    "stationName":"Studio Brussel",
+    "art":{
+      "artImageStatus":"IMAGE_PRESENT",
+      "$t":"http://logo.vtuner.net/007452/logo/logo-4712.jpg"
+    },
+    "playStatus":"PLAY_STATE",
+    "description":"...Life is Music",
+    "stationLocation":"Brussels Belgium"
+  }
+}
+```
+> The 'source' field in the JSON response is one of the sources that can be found when calling the '/api/sources-list' method:
+* SLAVE_SOURCE
+* INTERNET_RADIO
+* PANDORA
+* AIRPLAY
+* STORED_MUSIC
+* AUX
+* OFF_SOURCE
+* CURRATED_RADIO
+* STANDBY
+* UPDATE
+* DEEZER
+* SPOTIFY
+* IHEART
 
 ### /:deviceName/trackInfo
 TODO
@@ -267,16 +358,5 @@ TODO
     Registered Key:  ADD_FAVORITE
     Registered Key:  REMOVE_FAVORITE
 
-    Registered sources:  SLAVE_SOURCE
-    Registered sources:  INTERNET_RADIO
-    Registered sources:  PANDORA
-    Registered sources:  AIRPLAY
-    Registered sources:  STORED_MUSIC
-    Registered sources:  AUX
-    Registered sources:  OFF_SOURCE
-    Registered sources:  CURRATED_RADIO
-    Registered sources:  STANDBY
-    Registered sources:  UPDATE
-    Registered sources:  DEEZER
-    Registered sources:  SPOTIFY
-    Registered sources:  IHEART
+
+{"nowPlaying":{"deviceID":"001122334455","source":"DEEZER","sourceAccount":"mail@mail.com","ContentItem":{"source":"DEEZER","type":"album","location":"10506072","sourceAccount":"mail@mail.com","isPresetable":"true","itemName":"Drones"},"track":"Dead Inside","artist":"Muse","album":"Drones","art":{"artImageStatus":"IMAGE_PRESENT","$t":"http://api.deezer.com/album/10506072/image?size=big"},"time":{"total":"262","$t":"13"},"rating":"NONE","skipEnabled":{},"playStatus":"PLAY_STATE","shuffleSetting":"SHUFFLE_OFF","repeatSetting":"REPEAT_OFF","skipPreviousEnabled":{},"streamType":"TRACK_ONDEMAND","artistID":"705","trackID":"101215842"}}
