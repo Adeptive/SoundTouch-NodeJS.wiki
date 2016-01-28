@@ -73,13 +73,14 @@ This url will return a JSON object with the found soundtouch devices on your net
      "port":8090, 
      "rawTxtRecord":{
         "type":"Buffer", 
-        "data":[00,11,22,33,44,55,66,77,88,99,00,11,22,33,44,55,66]},
-        "txtRecord":{"MAC":"001122334455"},
-        "addresses":["10.0.1.7"], 
-        "ip":"10.0.1.7", 
-        "mac_address":"001122334455", 
-        "url":"http://10.0.1.7:8090", 
-        "ws_url":"ws://10.0.1.7:8080"
+        "data":[00,11,22,33,44,55,66,77,88,99,00,11,22,33,44,55,66]
+     },
+     "txtRecord":{"MAC":"001122334455"},
+     "addresses":["10.0.1.7"], 
+     "ip":"10.0.1.7", 
+     "mac_address":"001122334455", 
+     "url":"http://10.0.1.7:8090", 
+     "ws_url":"ws://10.0.1.7:8080"
    }
 ]
 ```
