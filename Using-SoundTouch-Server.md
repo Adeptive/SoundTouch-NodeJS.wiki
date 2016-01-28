@@ -186,10 +186,46 @@ This url will set the volume for the selected SoundTouch.
 }
 ```
 
-## Zone handling
+### /:deviceName/playPause
 TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
 
-## Specials
+### /:deviceName/play
+TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
+### /:deviceName/powerOn
+TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
+### /:deviceName/powerOff
+TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+
+### /:deviceName/select/:source/:sourceAccount/:location and /:deviceName/select/:source/:location
+TODO
+```javascript
+{
+ TODO: 'TODO'
+}
+```
+## Zone handling
 TODO
 
 ## TODO
