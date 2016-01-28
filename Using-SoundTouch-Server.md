@@ -223,34 +223,160 @@ TODO
 ```
 
 ### /:deviceName/presets
-TODO
+This method will return all 6 presets that are configured on the SoundTouch device.
 ```javascript
 {
- TODO: 'TODO'
+  "presets":{
+    "preset":[
+      {
+        "id":"1",
+        "ContentItem":{
+          "source":"INTERNET_RADIO", 
+          "location":"4712",
+          "sourceAccount":"",
+          "isPresetable":"true",
+          "itemName":"Studio Brussel"
+        }
+      },
+      {
+        "id":"2",
+        "ContentItem":{
+          "source":"INTERNET_RADIO",
+          "location":"10749", 
+          "sourceAccount":"",
+          "isPresetable":"true",
+          "itemName":"Q-music Belgium"
+        }
+      },
+      {
+        "id":"3", 
+        "ContentItem":{
+          "source":"INTERNET_RADIO",
+          "location":"4746",
+          "sourceAccount":"",
+          "isPresetable":"true",
+          "itemName":"MNM"
+        }
+      },
+      {
+        "id":"4",
+        "ContentItem":{
+          "source":"DEEZER",
+          "type":"album",
+          "location":"102293838",
+          "sourceAccount":"mail@mail.com",
+          "isPresetable":"true",
+          "itemName":"IN DREAM &#40;Deluxe Version&#41;"
+        }
+      },
+      {
+        "id":"5",
+        "createdOn":"1446545553",
+        "updatedOn":"1446545553",
+        "ContentItem":{
+          "source":"DEEZER",
+          "type":"album",
+          "location":"00011100",
+          "sourceAccount":"mail@mail.com",
+          "isPresetable":"true",
+          "itemName":"Drones"
+        }
+      },
+      {
+        "id":"6",
+        "ContentItem":{
+          "source":"INTERNET_RADIO",
+          "location":"00001",
+          "sourceAccount":"",
+          "isPresetable":"true",
+          "itemName":"Radio Station"
+        }
+      }
+    ]
+  }
 }
 ```
 
 ### /:deviceName/sources
-TODO
+This methods returns all configured sources on your SoundTouch. For every source, additional information (e.g. account name for Deezer) is also available.
+In this example, all default sources are enabled and a Deezer account was attached. Spotify is not configured.
 ```javascript
 {
- TODO: 'TODO'
-}
-```
-
-### /:deviceName
-TODO
-```javascript
-{
- TODO: 'TODO'
+  "sources":{
+    "deviceID":"001122334455",
+    "sourceItem":[
+      {
+        "source":"AUX",
+        "sourceAccount":"AUX",
+        "status":"READY",
+        "isLocal":"true",
+        "$t":"AUX IN"
+      },
+      {
+        "source":"INTERNET_RADIO",
+        "status":"READY"
+      },
+      {
+        "source":"BLUETOOTH",
+        "status":"UNAVAILABLE",
+        "isLocal":"true"
+      },
+      {
+        "source":"DEEZER",
+        "sourceAccount":"mail@mail.com",
+        "status":"READY",
+        "$t":"mail@mail.com"
+      },
+      {
+        "source":"SPOTIFY",
+        "status":"UNAVAILABLE"
+      }
+    ]
+  }
 }
 ```
 
 ### /:deviceName/info
-TODO
+This method gets all known settings for the SoundTouch device. (E.g. The type of SoundTouch) 
 ```javascript
 {
- TODO: 'TODO'
+  "info":{
+    "deviceID":"001122334455",
+    "name":"Bathroom",
+    "type":"SoundTouch 20",
+    "margeAccountUUID":"1234567",
+    "components":{
+      "component":[
+        {
+          "componentCategory":"SCM",
+          "softwareVersion":"10.0.11.24675.1494103 epdbuild.trunk.hepdswbld04.2015-11-04T13:43:25",
+          "serialNumber":"XXXXXXXXXXXXXXXXXXX1"
+        },
+        {
+          "componentCategory":"PackagedProduct",
+          "serialNumber":"YYYYYYYYYYYYYYYYYYY1"
+        }
+      ]
+    },
+    "margeURL":"https://streaming.bose.com",
+    "networkInfo":[
+      {
+        "type":"SCM",
+        "macAddress":"001122334455",
+        "ipAddress":"10.0.1.7"
+      }, 
+      {
+        "type":"SMSC",
+        "macAddress":"001122334455",
+        "ipAddress":"10.0.1.7"
+      }
+    ],
+    "moduleType":"sm2",
+    "variant":"spotty",
+    "variantMode":"normal",
+    "countryCode":"GB",
+    "regionCode":"GB"
+  }
 }
 ```
 
