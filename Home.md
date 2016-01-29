@@ -9,6 +9,7 @@
  * [Getting information](https://github.com/CONNCTED/SoundTouch-NodeJS/wiki/Using-SoundTouch-Server#getting-information-from-your-soundtouch)
  * [Sending commands](https://github.com/CONNCTED/SoundTouch-NodeJS/wiki/Using-SoundTouch-Server#sending-commands-to-your-soundtouch)
  * [Playing another music source](https://github.com/CONNCTED/SoundTouch-NodeJS/wiki/Using-SoundTouch-Server#playing-another-music-source)
+ * [Zone handling](https://github.com/CONNCTED/SoundTouch-NodeJS/wiki/Using-SoundTouch-Server#zone-handling)
 
 # SoundTouch npm package
 * Use soundtouch npm package
