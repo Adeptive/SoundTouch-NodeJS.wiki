@@ -604,6 +604,34 @@ Or when another error occurs, it can also be:
 > E.g. http://10.0.1.102:5006/Bathroom/select/DEEZER/mail@mail.com/10506011
 
 ## Zone handling
-TODO
 
-## TODO
+### /:deviceName/getZone
+This method will check if the SoundTouch mentioned in :deviceName is member of a group and will return the group members..
+```javascript
+{TODO}
+```
+
+### /:deviceName/setZone/:slaveDeviceName
+This method will create a zone where :deviceName is the master and :slaveDeviceName is the slave. You need to provide the name of the SoundTouch in both cases.
+Current limitation is that you can only add 1 SoundTouch as slave to the master.
+```javascript
+{TODO}
+```
+
+### /:deviceName/addZoneSlave/:slaveDeviceName
+This method will add an additional slave to a zone where :deviceName is the master. The :slaveDeviceName is the slave you want to add. You need to provide the name of the SoundTouch in both cases.
+```javascript
+{TODO}
+```
+
+### /:deviceName/removeZoneSlave/:slaveDeviceName
+This method will remove 1 slave of a zone where :deviceName is the master. The :slaveDeviceName is the slave you want to remove. You need to provide the name of the SoundTouch in both cases.
+```javascript
+{TODO}
+```
+
+### /auto/virtualZone
+This method will scan over all SoundTouches and create a group automatically when discovering 2 or more devices playing the same music source.
+```javascript
+{TODO}
+```
